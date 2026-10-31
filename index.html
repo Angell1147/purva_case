@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Case of the Inseparable Three</title>
+<meta name="description" content="A birthday case file for Purva, from Angell and Hasti.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="The Case of the Inseparable Three">
+<meta property="og:description" content="Case No. 3010/21. Confidential. You'll need three numbers to open it.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400;700&family=Rozha+One&family=Special+Elite&display=swap">
+<style>
+/* Layout: a case-file booklet on a desk. A locked manila folder (cover), then numbered paper sheets, one chapter per sheet; prints one chapter per page. */
+:root {
+  --desk: #3a2a20;
+  --desk-2: #2c1f17;
+  --paper: #fbf5e9;
+  --paper-2: #f3ead7;
+  --manila: #e6cb94;
+  --manila-2: #d4b479;
+  --cork: #c39466;
+  --ink: #23201c;
+  --ink-soft: #5d544a;
+  --red: #b3262e;
+  --blue: #1f4e8c;
+  --marigold: #e39a2b;
+  --rule: #cddfee;
+  --margin-line: #efb1b1;
+  --grid: #d6e4ee;
+  --tape-a: rgba(236, 178, 76, 0.62);
+  --tape-b: rgba(126, 172, 204, 0.6);
+  --tape-c: rgba(232, 128, 150, 0.55);
+  --tag: #f4e3b5;
+  --sticky: #fbe38a;
+  --shadow: rgba(10, 5, 0, 0.45);
+  --polaroid: #fffdf8;
+
+  --f-display: "Rozha One", "Didot", Georgia, serif;
+  --f-type: "Courier Prime", "Courier New", Courier, monospace;
+  --f-stamp: "Special Elite", "Courier New", monospace;
+  --f-hand: "Kalam", "Bradley Hand", "Comic Sans MS", cursive;
+  color-scheme: light;
+}
+
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--desk);
+  background-image:
+    repeating-linear-gradient(87deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 11px),
+    repeating-linear-gradient(93deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 23px),
+    radial-gradient(ellipse at 50% 0%, #4a372a, var(--desk-2) 70%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--f-type);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.desk {
+  padding-block: max(28px, env(safe-area-inset-top, 0px)) 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- shared bits ---------- */
+.doodle { position: absolute; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; filter: url(#rough); }
+.tape {
+  position: absolute; width: 96px; height: 26px; z-index: 3;
+  background: var(--tape-a);
+  clip-path: polygon(0 0, 100% 0, 96% 25%, 100% 50%, 96% 75%, 100% 100%, 0 100%, 4% 75%, 0 50%, 4% 25%);
+}
+.tape.b { background: repeating-linear-gradient(45deg, var(--tape-b) 0 7px, rgba(255, 255, 255, 0.35) 7px 12px); }
+.tape.c { background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 2px, transparent 2.5px) 0 0 / 9px 9px, var(--tape-c); }
+.stamp {
+  display: inline-block;
+  font-family: var(--f-stamp);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--red);
+  border: 3px double var(--red);
+  padding: 4px 12px;
+  border-radius: 4px;
+  opacity: 0.85;
+  mix-blend-mode: multiply;
+  transform: rotate(var(--sr, -8deg));
+}
+.hand { font-family: var(--f-hand); color: var(--blue); }
+
+/* ---------- polaroids + exhibit tags ---------- */
+.photo-btn { all: unset; display: block; cursor: zoom-in; width: 100%; }
+.photo-btn:focus-visible { outline: 3px solid var(--marigold); outline-offset: 4px; }
+.polaroid {
+  position: relative;
+  margin: 0;
+  width: clamp(140px, 22vw, 200px);
+  padding: 10px 10px 6px;
+  background: var(--polaroid);
+  box-shadow: 0 6px 14px rgba(60, 35, 15, 0.28);
+  transform: rotate(var(--r, 0deg));
+  transition: transform 0.2s ease;
+}
+.polaroid:hover { transform: rotate(0deg) scale(1.04); z-index: 4; }
+.polaroid > .tape { top: -12px; left: 50%; width: 70px; height: 22px; transform: translateX(-50%) rotate(var(--tr, -4deg)); }
+.polaroid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 35%; background: var(--paper-2); }
+.polaroid figcaption { font-family: var(--f-hand); color: var(--blue); font-size: 1rem; line-height: 1.25; padding: 7px 2px 2px; text-align: center; min-height: 2.1em; }
+.polaroid.wide { width: clamp(260px, 44vw, 400px); }
+.polaroid.wide img, .polaroid.full img { aspect-ratio: auto; height: auto; }
+.dossier a.insta { color: var(--blue); font-weight: 700; text-underline-offset: 3px; }
+.ex-tag {
+  position: absolute; right: -14px; top: 58%; z-index: 3;
+  font-family: var(--f-stamp); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--ink);
+  background: radial-gradient(circle at 9px 50%, var(--paper-2) 0 3px, transparent 3.5px), var(--tag);
+  padding: 3px 9px 3px 18px;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
+  transform: rotate(9deg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.exhibits { display: flex; flex-wrap: wrap; gap: 30px 22px; justify-content: center; padding-block: 18px 6px; }
+
+/* ---------- the folder (cover + lock) ---------- */
+.folder {
+  position: relative;
+  max-width: 900px;
+  margin: 18px auto 0;
+  background: linear-gradient(160deg, var(--manila), var(--manila-2));
+  border-radius: 4px 14px 6px 6px;
+  box-shadow: 0 24px 50px var(--shadow), inset 0 0 0 1px rgba(120, 80, 30, 0.25);
+  padding: clamp(22px, 4vw, 44px);
+}
+.folder-tab {
+  position: absolute; top: -30px; left: 28px; height: 32px; padding: 6px 22px 0;
+  background: var(--manila); border-radius: 10px 10px 0 0;
+  font-family: var(--f-stamp); font-size: 0.85rem; letter-spacing: 0.1em; color: var(--ink-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.folder .stamp-conf { position: absolute; top: 22px; right: 26px; font-size: clamp(1rem, 3vw, 1.5rem); --sr: 7deg; }
+.cover-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px 40px; align-items: center; }
+.cover-photo { width: clamp(170px, 26vw, 250px); --r: -4deg; }
+.cover-photo .clip { position: absolute; top: -24px; left: 22px; width: 34px; height: 70px; color: #8d8f94; filter: none; stroke-width: 4; z-index: 4; }
+.cover-kicker { margin: 0; font-family: var(--f-stamp); letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.85rem; color: var(--red); }
+.cover-title { font-family: var(--f-display); font-weight: 400; font-size: clamp(2.1rem, 6.4vw, 3.9rem); line-height: 1.02; margin: 6px 0 18px; text-wrap: balance; }
+.cover-title em { font-style: normal; color: var(--red); }
+.cover-fields { margin: 0; display: grid; gap: 4px; padding: 14px 18px; background: var(--paper); box-shadow: 0 2px 6px rgba(60, 35, 15, 0.2); transform: rotate(0.6deg); max-width: 420px; }
+.cover-fields div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px; border-bottom: 1px dashed var(--rule); padding-bottom: 3px; }
+.cover-fields div:last-child { border-bottom: 0; }
+.cover-fields dt { font-family: var(--f-stamp); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); padding-top: 3px; }
+.cover-fields dd { margin: 0; font-weight: 700; }
+
+.lockbox {
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 22px 30px;
+  align-items: center;
+  padding: 22px clamp(16px, 3vw, 28px);
+  background: rgba(255, 250, 238, 0.45);
+  border: 2px dashed rgba(90, 60, 25, 0.35);
+  border-radius: 10px;
+}
+.padlock { width: 74px; height: 96px; overflow: visible; }
+.padlock .shackle { fill: none; stroke: #6f7378; stroke-width: 9; stroke-linecap: round; transition: transform 0.6s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 62px 40px; }
+.padlock .body { fill: #b98a2c; stroke: #7d5a17; stroke-width: 2; }
+.padlock .hole { fill: #3b2a12; }
+.lockbox.is-open .shackle { transform: translateY(-14px) rotate(28deg); }
+.dials { display: flex; gap: 12px; }
+.dial { display: grid; justify-items: center; gap: 4px; }
+.dial-btn {
+  width: 52px; height: 30px; border: 0; border-radius: 6px; cursor: pointer;
+  background: #6b4b2a; color: #f8e9cc; font-size: 0.8rem; line-height: 1;
+}
+.dial-btn:hover { background: #7d5a35; }
+.dial-num {
+  width: 64px; height: 64px; text-align: center;
+  font-family: var(--f-stamp); font-size: 2rem; letter-spacing: 0.05em;
+  background: linear-gradient(#e9e2d2, #fffaf0 40%, #fffaf0 60%, #e2d9c5);
+  border: 3px solid #6b4b2a; border-radius: 8px; color: var(--ink);
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.18);
+}
+.dial-num:focus { outline: 3px solid var(--marigold); outline-offset: 2px; }
+.lockbox.is-open .dial-num { border-color: #2f7d4f; color: #2f7d4f; }
+.dial-lbl { font-family: var(--f-stamp); font-size: 0.78rem; color: var(--ink-soft); }
+.sticky {
+  position: relative;
+  background: var(--sticky);
+  padding: 16px 18px 12px;
+  box-shadow: 0 6px 12px rgba(60, 35, 15, 0.25);
+  transform: rotate(1.5deg);
+  font-family: var(--f-hand);
+  color: var(--ink);
+  max-width: 340px;
+}
+.sticky > .tape { top: -13px; left: 30%; width: 80px; transform: rotate(-3deg); }
+.sticky-h { margin: 0 0 4px; font-weight: 700; }
+.sticky ol { margin: 0; padding-left: 1.6em; list-style: upper-roman; }
+.sticky li { line-height: 1.45; }
+.sticky .sign { margin: 6px 0 0; text-align: right; color: var(--blue); }
+.lock-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
+.lock-status { margin: 0; font-size: 0.95rem; color: var(--ink-soft); }
+.linkish { background: none; border: 0; padding: 0; cursor: pointer; color: var(--blue); font-family: var(--f-hand); font-size: 1.1rem; text-decoration: underline; text-underline-offset: 3px; }
+.lockbox { position: relative; }
+.unlocked-stamp { position: absolute; left: 50%; top: 50%; font-size: clamp(2rem, 8vw, 3.6rem); --sr: -10deg; border-width: 5px; translate: -50% -50%; white-space: nowrap; animation: thump 0.45s cubic-bezier(.2, 1.4, .4, 1) both; z-index: 6; background: rgba(255, 250, 238, 0.2); }
+@keyframes thump { from { transform: rotate(-10deg) scale(2.4); opacity: 0; } to { transform: rotate(-10deg) scale(1); opacity: 0.88; } }
+.open-arrow { display: block; text-align: center; margin-top: 26px; font-family: var(--f-hand); font-size: 1.4rem; color: var(--blue); }
+
+/* ---------- sheets ---------- */
+.book { display: grid; gap: 56px; margin-top: 56px; }
+.sheet {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: var(--paper);
+  padding: 30px clamp(20px, 5vw, 64px) 46px clamp(20px, 6vw, 76px);
+  box-shadow: 0 18px 40px var(--shadow);
+  transform: rotate(var(--sheet-r, 0deg));
+}
+.book.dropping .sheet { animation: drop 0.7s cubic-bezier(.2, .9, .3, 1) both; }
+.book.dropping .sheet:nth-child(2) { animation-delay: 0.08s; }
+.book.dropping .sheet:nth-child(3) { animation-delay: 0.16s; }
+@keyframes drop { from { opacity: 0; transform: translateY(40px) rotate(var(--sheet-r, 0deg)); } to { opacity: 1; transform: translateY(0) rotate(var(--sheet-r, 0deg)); } }
+.sheet:nth-child(odd) { --sheet-r: 0.35deg; }
+.sheet:nth-child(even) { --sheet-r: -0.3deg; }
+.sheet::after {
+  content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 18px;
+  background: radial-gradient(circle, var(--desk) 0 7px, transparent 7.5px) 0 0 / 18px 33.333% repeat-y;
+  opacity: 0.9;
+}
+.sheet.ruled {
+  background-image:
+    linear-gradient(90deg, transparent 58px, var(--margin-line) 58px 60px, transparent 60px),
+    repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px);
+  background-position: 0 0, 0 70px;
+}
+.sheet.graph { background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 22px 22px; }
+.sheet.cork {
+  background-color: var(--cork);
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(90, 55, 25, 0.35) 1px, transparent 1.6px),
+    radial-gradient(circle at 70% 60%, rgba(255, 230, 190, 0.35) 1px, transparent 1.6px),
+    radial-gradient(circle at 45% 80%, rgba(90, 55, 25, 0.25) 1.4px, transparent 2px);
+  background-size: 13px 13px, 17px 17px, 23px 23px;
+  box-shadow: 0 18px 40px var(--shadow), inset 0 0 0 10px #8a5f3a, inset 0 0 0 12px #6e4a2b;
+}
+.sheet.manila { background: linear-gradient(170deg, var(--manila), var(--manila-2)); }
+.sheet.bandhani {
+  background-image: radial-gradient(circle, rgba(179, 38, 46, 0.16) 2px, transparent 2.6px), radial-gradient(circle, rgba(227, 154, 43, 0.2) 2px, transparent 2.6px);
+  background-size: 24px 24px, 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+.runhead {
+  display: flex; justify-content: space-between; gap: 12px;
+  font-family: var(--f-stamp); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
+  border-bottom: 1px solid rgba(90, 70, 50, 0.25); padding-bottom: 8px; margin-bottom: 26px;
+}
+.cork .runhead { color: #3a2614; border-color: rgba(58, 38, 20, 0.35); }
+.pgno { white-space: nowrap; }
+
+.ch-head { position: relative; display: grid; gap: 2px; margin-bottom: 18px; max-width: 640px; }
+.ch-kicker { margin: 0; font-family: var(--f-stamp); font-size: 0.86rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); }
+.ch-head h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(2.1rem, 6.2vw, 3.5rem); line-height: 1.04; margin: 0; text-wrap: balance; }
+.ch-head h2::after {
+  content: ""; display: block; width: 150px; height: 12px; margin-top: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 12'%3E%3Cpath d='M2 8 C30 2 52 11 78 6 S124 3 148 7' fill='none' stroke='%23e39a2b' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;
+}
+.ch-num { position: absolute; top: 34px; right: clamp(16px, 4vw, 48px); font-family: var(--f-display); font-size: clamp(6rem, 18vw, 10rem); line-height: 1; color: rgba(179, 38, 46, 0.08); pointer-events: none; }
+.notes { max-width: 62ch; display: grid; gap: 12px; }
+.notes p { margin: 0; }
+.notes .lead::first-letter { font-family: var(--f-display); font-size: 3.1em; float: left; line-height: 0.8; padding: 6px 8px 0 0; color: var(--red); }
+.label { font-family: var(--f-stamp); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+.nw { white-space: nowrap; }
+.margin-note { font-family: var(--f-hand); color: var(--blue); font-size: 1.15rem; line-height: 1.35; transform: rotate(-2deg); margin: 6px 0 0; max-width: 34ch; }
+.split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 26px 36px; align-items: start; }
+
+/* contents */
+.toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-width: 620px; }
+.toc a { display: flex; align-items: baseline; gap: 8px; color: var(--ink); text-decoration: none; padding: 3px 0; }
+.toc a:hover .t { text-decoration: underline; text-decoration-color: var(--marigold); text-decoration-thickness: 2px; }
+.toc .n { font-family: var(--f-stamp); color: var(--red); min-width: 2.6em; font-size: 0.9rem; }
+.toc .t { font-weight: 700; }
+.toc .dots { flex: 1; border-bottom: 2px dotted rgba(90, 70, 50, 0.4); transform: translateY(-4px); min-width: 20px; }
+.toc .p { font-family: var(--f-stamp); font-variant-numeric: tabular-nums; }
+
+/* letter */
+.letter { font-family: var(--f-hand); font-size: 1.2rem; line-height: 32px; color: var(--ink); max-width: 60ch; }
+.letter p { margin: 0 0 32px; }
+.letter .sig { color: var(--red); font-weight: 700; white-space: pre-line; }
+.music { margin-top: 4px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  padding: 0.45em 1.1em; border-radius: 999px; border: 2px solid var(--ink); background: transparent;
+  font-family: var(--f-stamp); font-size: 0.9rem; letter-spacing: 0.06em;
+}
+.btn:hover { background: rgba(227, 154, 43, 0.18); }
+
+/* profile */
+.profile { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 26px 36px; align-items: start; }
+.profile .polaroid { width: clamp(150px, 24vw, 220px); }
+.dossier { margin: 0; display: grid; gap: 0; }
+.dossier div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 10px; padding: 7px 0; border-bottom: 1px dashed rgba(90, 70, 50, 0.3); }
+.dossier dt { font-family: var(--f-stamp); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); padding-top: 3px; }
+.dossier dd { margin: 0; }
+.dossier dd .hand { font-size: 1.05rem; }
+
+/* side case box (swimming) */
+.sidecase {
+  position: relative; margin-top: 30px; padding: 18px 22px 18px 22px; background: #e8f2f6;
+  border: 2px solid #a9c8d6; box-shadow: 4px 4px 0 #a9c8d6; max-width: 560px;
+}
+.sidecase > .tape { top: -12px; right: 24px; }
+.sidecase h3 { margin: 0 0 6px; font-family: var(--f-stamp); font-weight: 400; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.95rem; color: var(--blue); }
+.sidecase p { margin: 0; }
+.sidecase dl { margin: 10px 0 0; display: grid; gap: 2px; }
+.sidecase dl div { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 10px; border-bottom: 1px dotted #a9c8d6; }
+.sidecase dt { font-weight: 400; }
+.sidecase dd { margin: 0; font-weight: 700; text-align: right; }
+
+/* corkboard */
+.board { position: relative; aspect-ratio: 16 / 12; margin-top: 10px; }
+.board svg.strings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.board .string { stroke: #c0212c; stroke-width: 2.4; fill: none; vector-effect: non-scaling-stroke; filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.35)); }
+.suspect {
+  position: absolute; width: 31%; padding: 18px 16px 14px; z-index: 2;
+  background: var(--paper);
+  background-image: linear-gradient(transparent 38px, #e5a3a3 38px 40px, transparent 40px), repeating-linear-gradient(transparent 0 23px, var(--rule) 23px 24px);
+  background-position: 0 0, 0 40px;
+  box-shadow: 0 6px 12px rgba(30, 15, 5, 0.4);
+  transform: rotate(var(--r, 0deg));
+}
+.suspect h3 { margin: 0 0 6px; font-family: var(--f-display); font-weight: 400; font-size: 1.6rem; line-height: 1; }
+.suspect p { margin: 0; font-size: 0.9rem; line-height: 24px; }
+.suspect .role { font-family: var(--f-stamp); font-size: 0.72rem; letter-spacing: 0.12em; color: var(--red); text-transform: uppercase; }
+.pin { position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a8a, #b3262e 60%, #6d1015); box-shadow: 0 3px 3px rgba(0, 0, 0, 0.45); z-index: 3; }
+.s-purva { left: 34.5%; top: 2%; --r: -1.5deg; }
+.s-angell { left: 1%; top: 58%; --r: 2deg; }
+.s-hasti { left: 68%; top: 58%; --r: -2deg; }
+.board .center-photo { position: absolute; left: 38%; top: 41%; width: 24%; --r: 3deg; z-index: 1; padding: 7px 7px 4px; }
+.board .center-photo figcaption { font-size: 0.85rem; min-height: 0; }
+.duo-tag {
+  position: absolute; z-index: 2; width: 23%;
+  background: var(--tag); padding: 6px 10px; text-align: center;
+  font-family: var(--f-hand); font-size: 0.98rem; line-height: 1.25; color: var(--ink);
+  box-shadow: 0 3px 6px rgba(30, 15, 5, 0.35);
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+}
+.duo-tag b { display: block; font-family: var(--f-stamp); font-weight: 400; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); }
+.t-pa { left: 22%; top: 38%; --r: -6deg; }
+.t-ph { left: 78%; top: 38%; --r: 6deg; }
+.t-ah { left: 50%; top: 93%; --r: -1deg; }
+.all-three { position: absolute; left: 0; top: 0; width: 28%; transform: rotate(-3deg); z-index: 2; font-size: 1rem; }
+.board-doodle { right: 2%; top: 4%; width: 92px; height: 92px; color: #3a2614; }
+
+/* blue house badge */
+.badge { width: 110px; height: 128px; color: var(--blue); flex: none; }
+
+/* transcript */
+.transcript { margin: 18px 0 0; padding: 18px 20px; background: #fff; border: 1px solid #d8d0c0; box-shadow: 3px 3px 0 rgba(90, 70, 50, 0.18); max-width: 560px; }
+.transcript .label { display: block; margin-bottom: 10px; }
+.transcript p { margin: 0 0 4px; display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 8px; }
+.transcript .who { font-weight: 700; }
+.transcript .note { display: block; margin-top: 10px; font-size: 0.82rem; color: var(--ink-soft); font-style: italic; }
+
+/* navratri mosaic */
+.mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 210px; grid-auto-flow: dense; gap: 10px; margin-top: 18px; padding: 10px; background: var(--polaroid); box-shadow: 0 8px 18px rgba(60, 35, 15, 0.25); }
+.mosaic .photo-btn { height: 100%; overflow: hidden; }
+.mosaic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform 0.3s ease; }
+.mosaic .photo-btn:hover img { transform: scale(1.05); }
+.mosaic .photo-btn:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.mosaic .photo-btn:nth-child(2), .mosaic .photo-btn:nth-child(7), .mosaic .photo-btn:nth-child(9) { grid-row: span 2; }
+
+/* envelopes */
+.envelopes { display: flex; flex-wrap: wrap; gap: 34px 28px; justify-content: center; margin-top: 26px; }
+.envelope {
+  all: unset; position: relative; cursor: pointer; width: 220px; aspect-ratio: 1.55; display: block;
+  background: #f7efe0; box-shadow: 0 8px 16px rgba(60, 35, 15, 0.3);
+  transform: rotate(var(--r, 0deg)); transition: transform 0.2s ease;
+}
+.envelope:hover, .envelope:focus-visible { transform: rotate(0deg) translateY(-6px); }
+.envelope:focus-visible { outline: 3px solid var(--marigold); outline-offset: 4px; }
+.envelope::before { content: ""; position: absolute; inset: 0; background: #ece0c8; clip-path: polygon(0 0, 50% 58%, 100% 0); }
+.envelope::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent 49.5%, rgba(120, 90, 50, 0.18) 50%, transparent 50.5%), linear-gradient(to top left, transparent 49.5%, rgba(120, 90, 50, 0.18) 50%, transparent 50.5%); }
+.seal { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -28px 0 0 -23px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d9444e, #8f1820 70%); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35); display: grid; place-items: center; font-family: var(--f-display); color: #f6c9c9; font-size: 0.95rem; z-index: 2; }
+.postmark { position: absolute; right: 10px; bottom: 8px; z-index: 2; font-family: var(--f-stamp); font-size: 0.72rem; color: var(--blue); border: 2px solid var(--blue); border-radius: 50%; width: 62px; height: 62px; display: grid; place-items: center; text-align: center; line-height: 1.1; opacity: 0.7; transform: rotate(-14deg); }
+.env-label { position: absolute; left: 12px; bottom: 10px; z-index: 2; font-family: var(--f-hand); color: var(--ink); font-size: 1rem; }
+
+/* final chapter */
+.mapdoodle { width: 100%; max-width: 560px; height: auto; display: block; margin: 8px 0 0; }
+.mapdoodle .road { stroke: #d8cdb8; stroke-width: 14; fill: none; stroke-linecap: round; }
+.mapdoodle .route { stroke: var(--red); stroke-width: 3.5; stroke-dasharray: 2 9; stroke-linecap: round; fill: none; }
+.mapdoodle .lbl { font-family: var(--f-hand); font-size: 15px; fill: var(--blue); }
+.mapdoodle .ink { stroke: var(--ink); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.moral {
+  position: relative; margin: 34px 0 10px; padding: 26px clamp(18px, 4vw, 34px);
+  background: var(--paper-2); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+}
+.moral .label { color: var(--red); }
+.moral p { margin: 6px 0 0; font-family: var(--f-display); font-size: clamp(1.4rem, 4.2vw, 2.1rem); line-height: 1.2; text-wrap: balance; }
+.moral .stamp { position: absolute; right: 16px; bottom: -22px; background: var(--paper); font-size: 1.1rem; --sr: -6deg; mix-blend-mode: normal; }
+.vouchers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 22px; }
+.voucher-wrap { position: relative; transform: rotate(var(--r, 0deg)); }
+.voucher {
+  height: 100%; min-height: 210px; padding: 18px 16px 16px; background: #fffdf6; color: var(--ink);
+  border: 2px dashed #b9a582; display: grid; align-content: start; gap: 8px;
+  box-shadow: 0 6px 12px rgba(60, 35, 15, 0.22);
+}
+.voucher .label { color: var(--red); }
+.voucher h4 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 1.35rem; line-height: 1.1; }
+.voucher p { margin: 0; font-size: 0.92rem; line-height: 1.45; }
+.voucher small { font-family: var(--f-stamp); font-size: 0.72rem; color: var(--ink-soft); letter-spacing: 0.06em; }
+.voucher-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity 0.6s ease; }
+.voucher-wrap canvas.gone { opacity: 0; pointer-events: none; }
+
+/* photo dump */
+.wall { columns: 4 180px; column-gap: 14px; margin-top: 16px; }
+.wall .photo-btn { break-inside: avoid; margin-bottom: 14px; padding: 6px; background: var(--polaroid); box-shadow: 0 4px 10px rgba(60, 35, 15, 0.25); transform: rotate(var(--r, 0deg)); transition: transform 0.2s ease; }
+.wall .photo-btn:hover { transform: rotate(0deg) scale(1.03); }
+.wall img { width: 100%; height: auto; }
+
+/* back cover */
+.back { text-align: center; display: grid; justify-items: center; gap: 6px; padding-block: 50px 56px; }
+.back .big { font-family: var(--f-display); font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: 1.05; margin: 0; text-wrap: balance; }
+.back .from { font-family: var(--f-hand); font-size: 1.6rem; color: var(--blue); margin: 0; }
+.back .ps { margin: 14px 0 0; font-size: 0.95rem; color: var(--ink-soft); }
+
+/* floating contents tab */
+.toc-fab {
+  position: fixed; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 30;
+  background: var(--red); color: #fff4ea; text-decoration: none; font-family: var(--f-stamp); letter-spacing: 0.08em; font-size: 0.85rem;
+  padding: 10px 16px; border-radius: 999px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 50; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; place-items: center;
+  padding: max(18px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(18px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: rgba(18, 10, 5, 0.92);
+}
+.lb-stage { max-height: 100%; max-width: 100%; overflow: auto; display: grid; gap: 14px; justify-items: center; }
+.lb-stage img { max-height: 82vh; max-width: 100%; object-fit: contain; border: 8px solid var(--polaroid); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+.lb-msg { max-width: 420px; padding: 28px 26px; background: var(--paper); font-family: var(--f-hand); font-size: 1.35rem; line-height: 1.4; text-align: center; color: var(--ink); transform: rotate(-1deg); }
+.lb-bar { display: flex; gap: 16px; align-items: center; color: #fff1dd; font-family: var(--f-hand); font-size: 1.2rem; text-align: center; flex-wrap: wrap; justify-content: center; }
+.lb-bar .btn { border-color: #fff1dd; color: #fff1dd; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 760px) {
+  .hide-sm { display: none; }
+  .sheet { padding: 24px 18px 36px; }
+  .sheet::after { display: none; }
+  .sheet.ruled { background-image: repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px); }
+  .cover-grid, .split, .profile { grid-template-columns: minmax(0, 1fr); }
+  .cover-photo { justify-self: center; }
+  .lockbox { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .padlock { width: 56px; height: 72px; }
+  .sticky { justify-self: stretch; max-width: none; }
+  .folder .stamp-conf { top: 12px; right: 12px; }
+  .exhibits { gap: 26px 14px; }
+  .exhibits .polaroid { width: calc(50% - 7px); }
+  .exhibits .polaroid.wide { width: 100%; }
+  .profile .polaroid { justify-self: center; }
+  .dossier div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .board { aspect-ratio: auto; display: grid; gap: 22px; padding-top: 8px; }
+  .board svg.strings, .board-doodle { display: none; }
+  .suspect, .duo-tag, .all-three, .board .center-photo { position: relative; left: auto; top: auto; width: auto; transform: rotate(var(--r, 0deg)); }
+  .board .center-photo { width: 70%; justify-self: center; }
+  .duo-tag { justify-self: center; width: 90%; }
+  .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 170px; gap: 6px; padding: 6px; }
+  .vouchers { grid-template-columns: minmax(0, 1fr); max-width: 360px; margin-inline: auto; }
+  .wall { columns: 2 130px; column-gap: 10px; }
+  .ch-num { top: 18px; }
+  .envelope { width: 200px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .book.dropping .sheet, .unlocked-stamp { animation: none; }
+  .polaroid, .envelope, .wall .photo-btn, .padlock .shackle { transition: none; }
+}
+
+/* ---------- print: one chapter per page ---------- */
+@media print {
+  @page { size: A4; margin: 10mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; }
+  .desk { padding: 0; }
+  #book[hidden] { display: grid !important; }
+  .book { gap: 0; margin: 0; }
+  .folder, .sheet { box-shadow: none; transform: none; break-after: page; margin: 0; max-width: none; }
+  .sheet::after { display: none; }
+  .lockbox, .toc-fab, .open-arrow, .linkish, .lightbox, .music, .voucher-wrap canvas, .unlocked-stamp { display: none !important; }
+  .polaroid, .voucher-wrap, .suspect, .envelope, .moral { break-inside: avoid; }
+  .polaroid:hover { transform: rotate(var(--r, 0deg)); }
+  .mosaic { grid-auto-rows: 120px; }
+}
+</style>
+</head>
+<body>
+
+<!-- doodle library -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+    <symbol id="d-star" viewBox="0 0 100 100"><path d="M50 8 L61 38 L93 39 L67 58 L77 90 L50 71 L23 90 L33 58 L7 39 L39 38 Z"/></symbol>
+    <symbol id="d-heart" viewBox="0 0 100 100"><path d="M50 85 C20 62 8 45 14 30 C20 15 42 14 50 32 C58 14 80 15 86 30 C92 45 80 62 50 85 Z"/></symbol>
+    <symbol id="d-arrow" viewBox="0 0 100 100"><path d="M10 72 C28 22 66 18 86 52"/><path d="M86 52 L68 48 M86 52 L84 34"/></symbol>
+    <symbol id="d-magnifier" viewBox="0 0 100 100"><circle cx="40" cy="40" r="26"/><path d="M59 59 L88 88" stroke-width="8"/><path d="M28 30 C32 24 38 22 44 22"/></symbol>
+    <symbol id="d-rocket" viewBox="0 0 100 100"><path d="M50 6 C64 20 66 48 60 70 L40 70 C34 48 36 20 50 6 Z"/><circle cx="50" cy="36" r="7"/><path d="M40 54 L27 76 L41 71 M60 54 L73 76 L59 71"/><path d="M44 74 L50 94 L56 74"/></symbol>
+    <symbol id="d-notes" viewBox="0 0 100 100"><ellipse cx="28" cy="76" rx="10" ry="7" transform="rotate(-20 28 76)"/><ellipse cx="72" cy="66" rx="10" ry="7" transform="rotate(-20 72 66)"/><path d="M37 73 V22 L81 12 V63 M37 36 L81 26"/></symbol>
+    <symbol id="d-book" viewBox="0 0 100 100"><path d="M50 30 C40 22 22 20 10 24 V80 C22 76 40 78 50 86 C60 78 78 76 90 80 V24 C78 20 60 22 50 30 Z M50 30 V86"/><path d="M20 38 C28 36 36 37 42 40 M20 50 C28 48 36 49 42 52 M58 40 C64 37 72 36 80 38"/></symbol>
+    <symbol id="d-knight" viewBox="0 0 100 100"><path d="M28 90 H74 M34 90 C34 72 44 64 47 56 C38 58 30 57 25 51 L40 31 C42 23 48 17 56 15 L58 8 L63 16 C75 23 77 41 73 57 C71 71 67 80 67 90"/><circle cx="50" cy="28" r="2.5"/></symbol>
+    <symbol id="d-fingerprint" viewBox="0 0 100 100"><ellipse cx="50" cy="52" rx="8" ry="11"/><ellipse cx="50" cy="52" rx="15" ry="19" stroke-dasharray="40 6"/><ellipse cx="50" cy="52" rx="22" ry="27" stroke-dasharray="55 8"/><ellipse cx="50" cy="52" rx="29" ry="35" stroke-dasharray="70 10"/><ellipse cx="50" cy="52" rx="36" ry="43" stroke-dasharray="30 12 60 9"/></symbol>
+    <symbol id="d-goggles" viewBox="0 0 100 100"><circle cx="30" cy="50" r="14"/><circle cx="70" cy="50" r="14"/><path d="M44 50 Q50 43 56 50 M16 50 Q8 38 3 52 M84 50 Q92 38 97 52"/></symbol>
+    <symbol id="d-waves" viewBox="0 0 100 40"><path d="M2 14 q8 -9 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 M2 30 q8 -9 16 0 t16 0 t16 0 t16 0 t16 0 t16 0"/></symbol>
+    <symbol id="d-sparkle" viewBox="0 0 100 100"><path d="M50 8 C54 40 60 46 92 50 C60 54 54 60 50 92 C46 60 40 54 8 50 C40 46 46 40 50 8 Z"/></symbol>
+    <symbol id="d-pcb" viewBox="0 0 120 100"><path d="M8 20 H42 L56 34 H104 M8 50 H30 L44 64 H104 M8 82 H62 L72 72 H104"/><circle cx="8" cy="20" r="5"/><circle cx="8" cy="50" r="5"/><circle cx="8" cy="82" r="5"/><rect x="100" y="28" width="12" height="12"/><rect x="100" y="58" width="12" height="12"/><rect x="100" y="66" width="12" height="12"/></symbol>
+    <symbol id="d-crown" viewBox="0 0 100 100"><path d="M14 76 L19 30 L38 52 L50 20 L62 52 L81 30 L86 76 Z M14 86 H86"/></symbol>
+    <symbol id="d-clip" viewBox="0 0 40 80"><path d="M12 8 V60 a8 8 0 0 0 16 0 V16 a5 5 0 0 0 -10 0 V56"/></symbol>
+    <symbol id="d-shield" viewBox="0 0 100 116"><path d="M50 6 L90 20 V54 C90 80 72 98 50 110 C28 98 10 80 10 54 V20 Z"/><path d="M50 18 L80 28 V54 C80 74 67 88 50 97 C33 88 20 74 20 54 V28 Z" stroke-width="2"/></symbol>
+  </defs>
+</svg>
+
+<main class="desk">
+
+  <!-- ===================== COVER / LOCK ===================== -->
+  <section class="folder" id="folder" aria-label="Case file cover">
+    <div class="folder-tab">Case No. 3010/21</div>
+    <span class="stamp stamp-conf">Confidential</span>
+
+    <div class="cover-grid">
+      <figure class="polaroid cover-photo">
+        <svg class="doodle clip" viewBox="0 0 40 80"><use href="#d-clip"/></svg>
+        <button class="photo-btn" type="button" data-photo="p29" data-cap="Subject, photographed 2021">
+          <img src="img/p29.jpg" alt="Purva in sunglasses that say KEM CHO">
+        </button>
+        <figcaption>Subject, photographed 2021</figcaption>
+      </figure>
+      <div>
+        <p class="cover-kicker">A birthday case file</p>
+        <h1 class="cover-title">The Case of the <em>Inseparable Three</em></h1>
+        <dl class="cover-fields">
+          <div><dt>Subject</dt><dd>Purva Shah</dd></div>
+          <div><dt>Alias</dt><dd>“The smart one”</dd></div>
+          <div><dt>File opened</dt><dd>30 . 10 . 2026</dd></div>
+          <div><dt>Status</dt><dd>Turning 21 today</dd></div>
+          <div><dt>Compiled by</dt><dd>Angell &amp; Hasti</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="lockbox" id="lockbox">
+      <svg class="padlock" viewBox="0 0 80 104" aria-hidden="true">
+        <path class="shackle" d="M18 46 V30 a22 22 0 0 1 44 0 V46"/>
+        <rect class="body" x="6" y="44" width="68" height="56" rx="8"/>
+        <circle class="hole" cx="40" cy="66" r="7"/><rect class="hole" x="37" y="68" width="6" height="18" rx="2"/>
+      </svg>
+      <div class="dials" id="dials"></div>
+      <div class="sticky">
+        <span class="tape" aria-hidden="true"></span>
+        <p class="sticky-h">This file is locked. To open it:</p>
+        <ol>
+          <li>Birthdate of the one who used to be the tallest.</li>
+          <li>Birthdate of the artistic one.</li>
+          <li>Birthdate of the designated driver.</li>
+        </ol>
+        <p class="sign">– A &amp; H</p>
+      </div>
+      <div class="lock-foot">
+        <p class="lock-status" id="lockStatus" aria-live="polite">Set all three numbers. The lock opens on its own.</p>
+        <button class="linkish" id="hintBtn" type="button">Stuck? Get a hint</button>
+      </div>
+      <span class="stamp unlocked-stamp" id="unlockedStamp" hidden>Unlocked</span>
+    </div>
+    <a class="open-arrow" id="openArrow" href="#p-note" hidden>Open the file ↓</a>
+  </section>
+
+  <!-- ===================== BOOKLET ===================== -->
+  <div class="book" id="book" hidden>
+
+    <!-- note + contents -->
+    <article class="sheet ruled" id="p-note" data-toc="Before you begin">
+      <header class="runhead"><span>Case file No. 3010/21 · The Inseparable Three</span><span class="pgno"></span></header>
+      <svg class="doodle" style="right:6%;top:64px;width:70px;height:70px;color:var(--red)" viewBox="0 0 100 100"><use href="#d-heart"/></svg>
+      <div class="letter" id="letter"></div>
+      <button class="btn music" id="musicBtn" type="button">♪ Play the birthday tune</button>
+
+      <div style="margin-top:44px">
+        <p class="label" id="contents">Contents</p>
+        <ol class="toc" id="toc"></ol>
+      </div>
+    </article>
+
+    <!-- profile -->
+    <article class="sheet" id="p-profile" data-toc="Subject profile">
+      <header class="runhead"><span>Case file No. 3010/21 · The Inseparable Three</span><span class="pgno"></span></header>
+      <header class="ch-head">
+        <p class="ch-kicker">Subject profile</p>
+        <h2>Purva Shah, 21</h2>
+      </header>
+      <div class="profile">
+        <figure class="polaroid" style="--r:-3deg">
+          <span class="tape c" aria-hidden="true"></span>
+          <button class="photo-btn" type="button" data-photo="p34" data-cap="The subject, March 2026"><img src="img/p34.jpg" alt="Purva on a rooftop at sunset holding flowers"></button>
+          <figcaption>Recent photograph</figcaption>
+        </figure>
+        <dl class="dossier">
+          <div><dt>Known aliases</dt><dd>Our Google Maps. The smart one. Blue House captain.</dd></div>
+          <div><dt>Occupation</dt><dd>EXTC engineering student. Designs PCBs. Builds rockets, apparently.</dd></div>
+          <div><dt>Skills</dt><dd>Bharatanatyam. Chess. Makes songs and beats. Makes websites. Tries to crack jokes.</dd></div>
+          <div><dt>Record</dt><dd>School topper. 98.60% in ICSE, 2021.</dd></div>
+          <div><dt>Reads</dt><dd>Constantly. Murder mysteries and thrillers, mostly. <span class="hand">(which is why you're holding a case file)</span></dd></div>
+          <div><dt>Writes</dt><dd>Journals and poems, and writes them really well. <a class="insta" href="https://www.instagram.com/purvawritess/" target="_blank" rel="noopener">@purvawritess</a>. Follow her.</dd></div>
+          <div><dt>Associates</dt><dd>Angell and Hasti. See Chapter 3.</dd></div>
+          <div><dt>Unresolved</dt><dd>Driver's licence. See Chapter 9.</dd></div>
+        </dl>
+      </div>
+      <svg class="doodle hide-sm" style="right:5%;top:62px;width:64px;height:64px;color:var(--ink-soft)" viewBox="0 0 100 100"><use href="#d-knight"/></svg>
+      <svg class="doodle hide-sm" style="right:15%;top:70px;width:56px;height:56px;color:var(--blue)" viewBox="0 0 100 100"><use href="#d-book"/></svg>
+      <svg class="doodle hide-sm" style="right:25%;top:66px;width:46px;height:46px;color:var(--marigold)" viewBox="0 0 100 100"><use href="#d-notes"/></svg>
+    </article>
+
+    <!-- ch 1 -->
+    <article class="sheet ruled" id="ch1" data-toc="The Unsolved Beginning">
+      <header class="runhead"><span>Case file No. 3010/21 · The Inseparable Three</span><span class="pgno"></span></header>
+      <span class="ch-num" aria-hidden="true">1</span>
+      <header class="ch-head">
+        <p class="ch-kicker">Chapter one · Kindergarten, 2007–08</p>
+        <h2>The Unsolved Beginning</h2>
+      </header>
+      <div class="notes">
+        <p class="lead">Nobody remembers how this started. Not Angell, not Purva. The beginning is literally off the record.</p>
+        <p>Best available evidence: our mothers’ testimonies, and the class photo :) Both suspects already sitting together.</p>
+        <p>Later, after school or post college, they would turn up at each other’s houses at random. Nobody ever asked why.</p>
+      </div>
+      <div class="exhibits" data-set="ch1" data-ch="1"></div>
+      <p class="margin-note">Case status: unsolved. We’ve decided we don’t mind.&nbsp;<span class="nw">– A</span></p>
+      <svg class="doodle" style="right:6%;bottom:26px;width:70px;height:70px;color:var(--ink-soft)" viewBox="0 0 100 100"><use href="#d-magnifier"/></svg>
+    </article>
+
+    <!-- ch 2 -->
+    <article class="sheet" id="ch2" data-toc="The Third Suspect">
+      <header class="runhead"><span>Case file No. 3010/21 · The Inseparable Three</span><span class="pgno"></span></header>
+      <span class="ch-num" aria-hidden="true">2</span>
+      <header class="ch-head">
+        <p class="ch-kicker">Chapter two · School, from 2008</p>
+        <h2>The Third Suspect</h2>
+      </header>
+      <div class="split">
+        <div class="notes">
+          <p class="lead">Now the two became three.</p>
+          <p>Again, things happened completely off the record. Testimony to be provided later.</p>
+          <p><span class="stamp" style="--sr:-5deg;margin-top:10px">Testimony pending</span></p>
+        </div>
+        <aside class="sidecase">
+          <span class="tape b" aria-hidden="true"></span>
+          <h3>Side case: the swimming classes</h3>
+          <p>All three of us joined swimming in 1st standard, and again in 5th.</p>
+          <dl>
+            <div><dt>Total time enrolled</dt><dd>2 years</dd></div>
+            <div><dt>Actually went there</dt><dd>4 months, maybe?</dd></div>
+            <div><dt>Swimming learned</dt><dd>sure.</dd></div>
+            <div><dt>Catch-catch in the pool</dt><dd>a lot</dd></div>
+            <div><dt>Goggles rescued from the bottom</dt><dd>all of them (almost)</dd></div>
+          </dl>
+          <svg class="doodle" style="right:10px;bottom:-30px;width:110px;height:44px;color:var(--blue)" viewBox="0 0 100 40"><use href="#d-waves"/></svg>
+          <svg class="doodle" style="right:-14px;top:-40px;width:64px;height:64px;color:var(--blue)" viewBox="0 0 100 100"><use href="#d-goggles"/></svg>
+        </aside>
+      </div>
+      <div class="exhibits" data-set="ch2" data-ch="2"></div>
+      <svg class="doodle" style="left:4%;bottom:22px;width:46px;height:46px;color:var(--marigold)" viewBox="0 0 100 100"><use href="#d-sparkle"/></svg>
+    </article>
+
+    <!-- ch 3 -->
+    <article class="sheet cork" id="ch3" data-toc="Known Associates">
+      <header class="runhead"><span>Case file No. 3010/21 · The Inseparable Three</span><span class="pgno"></span></header>
+      <header class="ch-head">
+        <p class="ch-kicker" style="color:#7d1018">Chapter three · The evidence board</p>
+        <h2>Known Associates</h2>
+      </header>
+      <p style="margin:0 0 10px;max-width:56ch">Every trio is secretly three duos. We pinned it all up to check.</p>
+      <div class="board">
+        <svg class="strings" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="string" d="M50 9 Q36 40 17 64"/>
+          <path class="string" d="M50 9 Q64 40 83 64"/>
+          <path class="string" d="M17 64 Q50 80 83 64"/>
+        </svg>
+        <div class="sticky all-three"><b>All three of us:</b> Blue House. The school choir. Swimming class, twice.</div>
+        <svg class="doodle board-doodle" viewBox="0 0 100 100"><use href="#d-magnifier"/></svg>
+
+        <div class="suspect s-purva"><span class="pin"></span><h3>Purva</h3><p class="role">The subject</p><p>Dancer. Topper. Rocket builder. Reads murder mysteries for fun.</p></div>
+        <div class="suspect s-angell"><span class="pin"></span><h3>Angell</h3><p>Engineer. Driving instructor, unofficial. Asks for full details.</p></div>
+        <div class="suspect s-hasti"><span class="pin"></span><h3>Hasti</h3><p>Psychology. Known artist. Dance partner. Can actually drive now.</p></div>
+
+        <figure class="polaroid center-photo">
+          <button class="photo-btn" type="button" data-photo="p39" data-cap="All three suspects, 2024"><img src="img/p39.jpg" alt="Purva, Angell and Hasti in a group hug"></button>
+          <figcaption>caught together, 2024</figcaption>
+        </figure>
+
+        <div class="duo-tag t-pa"><b>Purva × Angell</b>Science. Engineering. The handball team.</div>
+        <div class="duo-tag t-ph"><b>Purva × Hasti</b>Bharatanatyam. Dance class. Drawing class.</div>
+        <div class="duo-tag t-ah"><b>Angell × Hasti</b>I-teach. VPM.</div>
+      </div>
+      <p class="label" style="color:#3a2614;margin:46px 0 0">Further evidence: the three of us, over the years</p>
+      <div class="exhibits" data-set="ch3" data-ch="3"></div>
+    </article>
+
+    <!-- ch 4 -->
+    <article class="sheet" id="ch4" data-toc="Three Idiots, One House">
+      <header class="runhead"><span>Case file No. 3010/21 · The Inseparable Three</span><span class="pgno"></span></header>
+      <span class="ch-num" aria-hidden="true">4</span>
+      <header class="ch-head">
+        <p class="ch-kicker">Chapter four · School, up to 2021</p>
+        <h2>Three Idiots, One House</h2>
+      </header>
+      <div class="split">
+        <div class="notes">
+          <p class="lead">All three idiots in the same house, with one of them leading it. Chaos at its peak.</p>
+          <p>We sang in the same choir and tried our hand at the olympiads, IPM, NELTAS and Homi Bhabha. (It worked out for one of us, at least.)</p>
+          <p>So many sports days. Points calculations, relay races, pyramids, dance performances, all of it.</p>
+          <p>And in 2021 the ICSE results came out. Purva Shah, 98.60%. School topper. We’ve been bragging about it on her behalf ever since.</p>
+          <p class="margin-note">(97.40% was me, 4th on that poster. Nobody asked.&nbsp;<span class="nw">– A</span>)</p>
+        </div>
+        <svg class="badge doodle" style="position:relative;filter:url(#rough);justify-self:center" viewBox="0 0 100 116" aria-hidden="true">
+          <use href="#d-shield"/>
+          <text x="50" y="58" text-anchor="middle" style="font-family:var(--f-stamp);font-size:13px;fill:var(--blue);stroke:none;letter-spacing:1px">BLUE</text>
+          <text x="50" y="74" text-anchor="middle" style="font-family:var(--f-stamp);font-size:13px;fill:var(--blue);stroke:none;letter-spacing:1px">HOUSE</text>
+          <text x="50" y="92" text-anchor="middle" style="font-family:var(--f-hand);font-size:11px;fill:var(--red);stroke:none">captain</text>
+        </svg>
+      </div>
+      <div class="exhibits" data-set="ch4" data-ch="4"></div>
+      <svg class="doodle" style="left:5%;top:150px;width:44px;height:44px;color:var(--marigold)" viewBox="0 0 100 100"><use href="#d-crown"/></svg>
+    </article>
+
+    <!-- ch 5 -->
+    <article class="sheet graph" id="ch5" data-toc="Rocket Girl">
+      <header class="runhead"><span>Case file No. 3010/21 · The Inseparable Three</span><span class="pgno"></span></header>
+      <span class="ch-num" aria-hidden="true">5</span>
+      <header class="ch-head">
+        <p class="ch-kicker">Chapter five · College, EXTC</p>
+        <h2>Rocket Girl</h2>
+      </header>
+      <div class="split">
+        <div class="notes">
+          <p class="lead">Engineering, Electronics and Telecommunication. She designs PCBs, makes beats, builds websites, and somewhere in all that, she and her college team, DJS Impulse, built a rocket.</p>
+          <p>The rocket took them to Brazil. Fifteen days away. The team came back AIR 13.</p>
+          <p>She also came back with even more stories than usual, which we didn’t think was possible.</p>
+        </div>
+        <svg viewBox="0 0 260 200" style="width:100%;max-width:300px;justify-self:center;overflow:visible" aria-hidden="true">
+          <path d="M20 180 Q130 -40 240 180" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="6 7" style="filter:url(#rough)"/>
+          <path d="M10 182 H250" stroke="var(--ink)" stroke-width="2" style="filter:url(#rough)"/>
+          <use href="#d-rocket" x="104" y="12" width="52" height="52" style="color:var(--ink);fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:url(#rough)" transform="rotate(8 130 38)"/>
+          <text x="130" y="84" text-anchor="middle" style="font-family:var(--f-hand);font-size:15px;fill:var(--blue)">apogee</text>
+          <text x="22" y="198" style="font-family:var(--f-hand);font-size:14px;fill:var(--blue)">launch</text>
+          <text x="196" y="198" style="font-family:var(--f-hand);font-size:14px;fill:var(--blue)">Brazil</text>
+        </svg>
+      </div>
+      <div class="exhibits" data-set="ch5" data-ch="5"></div>
+      <svg class="doodle" style="right:5%;bottom:24px;width:92px;height:76px;color:#2f7d4f" viewBox="0 0 120 100"><use href="#d-pcb"/></svg>
+    </article>
+
+    <!-- ch 6 -->
+    <article class="sheet bandhani" id="ch6" data-toc="The Navratri Files">
+      <header class="runhead"><span>Case file No. 3010/21 · The Inseparable Three</span><span class="pgno"></span></header>
+      <span class="ch-num" aria-hidden="true">6</span>
+      <header class="ch-head">
+        <p class="ch-kicker">Chapter six · Every October</p>
+        <h2>The Navratri Files</h2>
+      </header>
+      <div class="notes"><p>Nine nights. New chaniya cholis. The same three people. Exhibits follow.</p></div>
+      <div class="mosaic" data-set="navratri"></div>
+    </article>
+
+    <!-- ch 7 -->
+    <article class="sheet ruled" id="ch7" data-toc="Full Detail Updates">
+      <header class="runhead"><span>Case file No. 3010/21 · The Inseparable Three</span><span class="pgno"></span></header>
+      <span class="ch-num" aria-hidden="true">7</span>
+      <header class="ch-head">
+        <p class="ch-kicker">Chapter seven · Ongoing</p>
+        <h2>Full Detail Updates</h2>
+      </header>
+      <div class="split">
+        <div class="notes">
+          <p class="lead">If anything happens to one of us, the other two get the update in complete detail. Every bit of gossip, every hungama. Which of two photos to post. Which filter is better.</p>
+          <p>Sleepovers are not for sleeping. They are for clearing the gossip backlog.</p>
+          <p>We know everything about each other’s families, all the drama, and every piece of school gossip there ever was.</p>
+          <p>When Angell was in Pune for two months, nothing changed. When Purva went to Brazil for fifteen days, she came back with more stories.</p>
+          <p>We have been dumb, smart, and dumb again, together.</p>
+        </div>
+        <div class="transcript">
+          <span class="label">Intercepted: “the trio” group chat</span>
+          <p><span class="who">PURVA:</span><span>ok which one for the story. 1 or 2</span></p>
+          <p><span class="who">ANGELL:</span><span>2. the filter on 1 is weird</span></p>
+          <p><span class="who">HASTI:</span><span>2 but crop it</span></p>
+          <p><span class="who">PURVA:</span><span>ok posting 1</span></p>
+          <p><span class="who">HASTI:</span><span>wait. full update. call. NOW</span></p>
+          <span class="note">Reconstructed from memory. Happens most days.</span>
+        </div>
+      </div>
+      <p class="margin-note" style="margin-top:22px">We don’t take random photos enough. We should fix that. These are the ones we did take:</p>
+      <div class="exhibits" data-set="ch7" data-ch="7"></div>
+      <svg class="doodle" style="right:5%;top:120px;width:48px;height:48px;color:var(--red)" viewBox="0 0 100 100"><use href="#d-heart"/></svg>
+    </article>
+
+    <!-- ch 8 -->
+    <article class="sheet manila" id="ch8" data-toc="Previous Correspondence">
+      <header class="runhead"><span>Case file No. 3010/21 · The Inseparable Three</span><span class="pgno"></span></header>
+      <span class="ch-num" aria-hidden="true">8</span>
+      <header class="ch-head">
+        <p class="ch-kicker">Chapter eight · 2024, 2025</p>
+        <h2>Previous Correspondence</h2>
+      </header>
+      <div class="notes"><p>Your last few birthdays came with a letter from Angell. The originals are with you. Copies are filed here. Tap an envelope to open it.</p></div>
+      <div class="envelopes" id="envelopes"></div>
+    </article>
+
+    <!-- ch 9 -->
+    <article class="sheet" id="ch9" data-toc="The Case That’s Still Open">
+      <header class="runhead"><span>Case file No. 3010/21 · The Inseparable Three</span><span class="pgno"></span></header>
+      <span class="ch-num" aria-hidden="true">9</span>
+      <header class="ch-head">
+        <p class="ch-kicker">Chapter nine · Unresolved</p>
+        <h2>The Case That’s Still Open</h2>
+      </header>
+      <div class="split">
+        <div class="notes">
+          <p class="lead">Purva is our Google Maps. When she’s in the car, we never have to think about directions.</p>
+          <p>She also knows everything about how a car works. In theory. Angell taught Hasti to drive while Purva sat in the back seat and took notes.</p>
+          <p>For two years now, Angell has been telling her to get her licence. Vigorously.</p>
+          <p>Even Hasti knows how to drive now.</p>
+        </div>
+        <figure class="polaroid" style="--r:4deg;justify-self:center">
+          <span class="tape b" aria-hidden="true"></span>
+          <button class="photo-btn" type="button" data-photo="p47" data-cap="The younger sister. Same birthday. 18 today."><img src="img/p47.jpg" alt="Purva and her younger sister climbing a tree as kids"></button>
+          <figcaption>the younger sister. same birthday. 18 today.</figcaption>
+          <span class="ex-tag">EXHIBIT 9-A</span>
+        </figure>
+      </div>
+
+      <svg class="mapdoodle" viewBox="0 0 560 230" role="img" aria-label="A doodled map: Purva navigating from the back seat, Hasti driving, Angell instructing">
+        <g style="filter:url(#rough)">
+          <path class="road" d="M10 170 C120 170 140 120 240 120 S380 80 550 80"/>
+          <path class="road" d="M150 10 C165 70 175 110 190 225"/>
+          <path class="route" d="M30 170 C120 170 140 120 240 120 S380 80 516 80"/>
+          <path class="ink" d="M512 50 C502 34 520 22 532 32 C544 22 562 34 552 50 L532 76 Z" style="fill:var(--red);stroke:var(--red)"/>
+          <g transform="translate(30 132)">
+            <path class="ink" d="M0 34 V22 L12 20 L24 6 H54 L68 20 L80 24 V34 Z" style="fill:var(--paper-2)"/>
+            <circle class="ink" cx="18" cy="36" r="8" style="fill:var(--paper)"/><circle class="ink" cx="62" cy="36" r="8" style="fill:var(--paper)"/>
+          </g>
+        </g>
+        <text class="lbl" x="22" y="206">Hasti: driving</text>
+        <text class="lbl" x="22" y="224">Purva: back seat, giving directions</text>
+        <text class="lbl" x="250" y="46">Angell: “left or right?”</text>
+        <text class="lbl" x="250" y="66">Purva: “left. obviously.”</text>
+        <text class="lbl" x="426" y="118">destination</text>
+      </svg>
+
+      <div class="moral">
+        <span class="label">Moral of the story</span>
+        <p>Purva, one more year has passed. Your younger sister is 18 now, and you still don’t have your driver’s licence.</p>
+        <span class="stamp">Case status: open</span>
+      </div>
+
+      <div style="margin-top:46px">
+        <p class="label">Sealed evidence · scratch to open</p>
+        <div class="vouchers">
+          <div class="voucher-wrap" style="--r:-1.5deg" data-label="Voucher 1">
+            <div class="voucher"><span class="label">Voucher no. 1</span><h4>One driving lesson</h4><p>Instructor: Angell. Patience: guaranteed. Back seat: not allowed this time.</p><small>Valid until the licence happens.</small></div>
+          </div>
+          <div class="voucher-wrap" style="--r:1deg" data-label="Voucher 2">
+            <div class="voucher"><span class="label">Voucher no. 2</span><h4>One session with Dr. Hasti</h4><p>For all the gossip that needs professional analysis. Unlicensed, like your driving.</p><small>No appointment needed.</small></div>
+          </div>
+          <div class="voucher-wrap" style="--r:-0.5deg" data-label="Voucher 3">
+            <div class="voucher"><span class="label">Voucher no. 3</span><h4>One random photo day</h4><p>The three of us, taking pictures of literally everything. We don’t do it enough.</p><small>Redeem any day this year.</small></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- photo dump -->
+    <article class="sheet" id="locker" data-toc="Evidence Locker">
+      <header class="runhead"><span>Case file No. 3010/21 · The Inseparable Three</span><span class="pgno"></span></header>
+      <header class="ch-head">
+        <p class="ch-kicker">Appendix · everything else</p>
+        <h2>Evidence Locker</h2>
+      </header>
+      <div class="notes"><p>Every other photo in the file. Tap any one to see it bigger.</p></div>
+      <div class="wall" data-set="locker"></div>
+    </article>
+
+    <!-- back cover -->
+    <article class="sheet manila back" id="back">
+      <span class="stamp" style="--sr:-4deg;font-size:0.95rem">File closed for this year</span>
+      <p class="big">Happy 21st, Purva.</p>
+      <p class="from">Love, Angell &amp; Hasti</p>
+      <p class="ps">And happy 18th to your sister.</p>
+      <svg class="doodle" style="left:8%;top:30px;width:52px;height:52px;color:var(--red)" viewBox="0 0 100 100"><use href="#d-heart"/></svg>
+      <svg class="doodle" style="right:9%;bottom:30px;width:50px;height:50px;color:var(--marigold)" viewBox="0 0 100 100"><use href="#d-star"/></svg>
+      <svg class="doodle" style="right:16%;top:40px;width:40px;height:40px;color:var(--blue)" viewBox="0 0 100 100"><use href="#d-sparkle"/></svg>
+    </article>
+  </div>
+</main>
+
+<a class="toc-fab" id="tocFab" href="#contents" hidden>Contents</a>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged view">
+  <div class="lb-stage" id="lbStage"></div>
+  <div class="lb-bar"><span id="lbCap"></span><button class="btn" id="lbClose" type="button">Close</button></div>
+</div>
+
+<script>
+/* ======================= CONTENT (edit these) ======================= */
+
+const LETTER = [
+  "Dear Purva,",
+  "Happy 21st!",
+  "Angell has known you since kindergarten. Hasti found us in school. Since then we've watched you top the whole school, dance Bharatanatyam on every stage that would have you, sing next to us in the choir, make beats, design PCBs, and build a rocket that took you all the way to Brazil.",
+  "Every year there's been a letter. This year it's a whole case file. You love a good mystery, so we've laid out the evidence. Read it in order.",
+  "Love,\nAngell & Hasti"
+];
+
+// Photo sets: [file id in img/, caption]
+const PHOTOS = {
+  ch1: [["p04", "KG. The two of us."], ["p02", "class photo. find us."], ["p56", "already sitting together"]],
+  ch2: [["p68", "the three of us, 2017"], ["p65", "the three of us, outside"], ["p74", "the Bharat Mata dance"], ["p61", "Bharat Mata, again"], ["p77", "with our teachers"]],
+  ch3: [["p73", "2015, squished in"], ["p64", "same spot, same three"], ["p55", "the three of us, again"], ["p40", "same wall, same three"], ["p45", "three in a row"]],
+  ch4: [["p01", "sports day. podium."], ["p42", "98.60%. Topper. (Angell, 4th)", "full"], ["p49", "choir, in white kurtis"], ["p75", "olympiad day", "wide"], ["p76", "group dance competition"], ["p62", "group dance competition"], ["p53", "the dance gang"], ["p54", "on stage", "wide"], ["p70", "another competition, another costume"]],
+  ch5: [["rocket3", "ROCKETEER. SATELLITEER. Team DJS Impulse."], ["rocket1", "Brazil, after dark"], ["rocket2", "museum day, Brazil"], ["p30", "São Paulo at night"], ["rocketkid", "years before Brazil: Angell, Purva and a rocket. foreshadowing.", "wide"]],
+  navratri: [["p24", "the twirl"], ["p13", "Navratri 2025"], ["p21", "Navratri 2026"], ["p25", ""], ["p14", ""], ["p50", "the early years"], ["p23", "Navratri 2026"], ["p22", ""], ["p26", ""], ["p15", ""], ["p51", "with the gang"], ["p28", ""]],
+  ch7: [["p08", "March 2025"], ["p11", "July 2025"], ["p12", "July 2025"], ["p05", "same café"], ["p16", "Oct 2025"], ["p17", "March 2026"], ["p37", "car selfie"], ["p19", "by the sea, Aug 2026"], ["p20", "Aug 2026"]],
+  locker: ["p00", "p71", "p72", "p59", "p57", "p67", "p60", "p66", "p58", "p48", "p52", "p84", "p83", "p41", "p44", "p43", "p78", "p79", "p80", "p81", "p33", "p36", "p07", "p09", "p10", "p18", "p35"]
+};
+
+// Old letters: drop scans into site/letters/ with these names (any number of pages each).
+const LETTERS = [
+  { year: 2024, pages: ["letters/2024.jpg"] },
+  { year: 2025, pages: ["letters/2025.jpg"] }
+];
+
+const ANSWER = [30, 21, 25];
+
+/* ======================= BEHAVIOUR ======================= */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const imgSrc = (id) => `img/${id}.jpg`;
+const ROT = [-4, 3, -2, 5, -3, 2, -5, 4, -1];
+const TAPES = ["", "b", "c"];
+
+/* ---- lightbox ---- */
+let lbReturn = null;
+function openLightbox({ images = [], caption = "", message = "" }) {
+  lbReturn = document.activeElement;
+  const stage = $("#lbStage");
+  stage.innerHTML = "";
+  if (message) {
+    const m = document.createElement("div");
+    m.className = "lb-msg";
+    m.textContent = message;
+    stage.appendChild(m);
+  }
+  images.forEach((s) => {
+    const im = document.createElement("img");
+    im.src = s;
+    im.alt = caption || "Photo";
+    stage.appendChild(im);
+  });
+  $("#lbCap").textContent = caption;
+  $("#lightbox").hidden = false;
+  $("#lbClose").focus();
+}
+function closeLightbox() {
+  $("#lightbox").hidden = true;
+  $("#lbStage").innerHTML = "";
+  if (lbReturn) lbReturn.focus();
+}
+$("#lbClose").addEventListener("click", closeLightbox);
+$("#lightbox").addEventListener("click", (e) => { if (e.target.id === "lightbox" || e.target.id === "lbStage") closeLightbox(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#lightbox").hidden) closeLightbox(); });
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".photo-btn[data-photo]");
+  if (b) openLightbox({ images: [imgSrc(b.dataset.photo)], caption: b.dataset.cap || "" });
+});
+
+function photoButton(id, cap) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "photo-btn";
+  b.dataset.photo = id;
+  b.dataset.cap = cap || "";
+  b.setAttribute("aria-label", cap ? `Open photo: ${cap}` : "Open photo");
+  const img = document.createElement("img");
+  img.src = imgSrc(id);
+  img.alt = cap || "A photo of us";
+  img.loading = "lazy";
+  img.decoding = "async";
+  b.appendChild(img);
+  return b;
+}
+
+/* ---- render photo sets ---- */
+let k = 0;
+$$(".exhibits").forEach((wrap) => {
+  const set = PHOTOS[wrap.dataset.set] || [];
+  const ch = wrap.dataset.ch;
+  set.forEach(([id, cap, opt], i) => {
+    const fig = document.createElement("figure");
+    fig.className = opt ? `polaroid ${opt}` : "polaroid";
+    fig.style.setProperty("--r", ROT[k % ROT.length] + "deg");
+    fig.style.setProperty("--tr", (k % 2 ? 5 : -4) + "deg");
+    const tape = document.createElement("span");
+    tape.className = "tape " + TAPES[k % 3];
+    tape.setAttribute("aria-hidden", "true");
+    fig.appendChild(tape);
+    fig.appendChild(photoButton(id, cap));
+    const fc = document.createElement("figcaption");
+    fc.textContent = cap;
+    fig.appendChild(fc);
+    if (ch && i % 2 === 0) {
+      const tag = document.createElement("span");
+      tag.className = "ex-tag";
+      tag.textContent = `EXHIBIT ${ch}-${String.fromCharCode(65 + i)}`;
+      fig.appendChild(tag);
+    }
+    wrap.appendChild(fig);
+    k++;
+  });
+});
+$$(".mosaic").forEach((wrap) => {
+  (PHOTOS[wrap.dataset.set] || []).forEach(([id, cap]) => wrap.appendChild(photoButton(id, cap)));
+});
+$$(".wall").forEach((wrap) => {
+  (PHOTOS[wrap.dataset.set] || []).forEach((id, i) => {
+    const b = photoButton(id, "");
+    b.style.setProperty("--r", ROT[i % ROT.length] * 0.4 + "deg");
+    wrap.appendChild(b);
+  });
+});
+
+/* ---- page numbers + contents ---- */
+(function paginate() {
+  const toc = $("#toc");
+  $$(".sheet").forEach((sheet, i) => {
+    const page = String(i + 2).padStart(2, "0"); // the cover is page 1
+    const pg = $(".pgno", sheet);
+    if (pg) pg.textContent = `p. ${page}`;
+    const title = sheet.dataset.toc;
+    if (!title || sheet.id === "p-note") return;
+    const num = sheet.id.startsWith("ch") ? sheet.id.slice(2) : "";
+    const li = document.createElement("li");
+    li.innerHTML = `<a href="#${sheet.id}"><span class="n"></span><span class="t"></span><span class="dots"></span><span class="p"></span></a>`;
+    $(".n", li).textContent = num ? `${num}.` : "·";
+    $(".t", li).textContent = title;
+    $(".p", li).textContent = page;
+    toc.appendChild(li);
+  });
+})();
+
+/* ---- letter ---- */
+(function renderLetter() {
+  const box = $("#letter");
+  LETTER.forEach((t, i) => {
+    const p = document.createElement("p");
+    p.textContent = t;
+    if (i === LETTER.length - 1) p.className = "sig";
+    box.appendChild(p);
+  });
+})();
+
+/* ---- envelopes ---- */
+(function renderEnvelopes() {
+  const wrap = $("#envelopes");
+  LETTERS.forEach((l, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "envelope";
+    b.style.setProperty("--r", [-3, 2, -1.5][i % 3] + "deg");
+    b.setAttribute("aria-label", `Open the ${l.year} birthday letter`);
+    b.innerHTML = `<span class="seal">A</span><span class="env-label">for Purva</span><span class="postmark">30 OCT<br>${l.year}</span>`;
+    b.addEventListener("click", () => openLetter(l));
+    wrap.appendChild(b);
+  });
+})();
+function openLetter(l) {
+  const found = [];
+  let pending = l.pages.length;
+  const done = () => {
+    if (found.length) openLightbox({ images: found, caption: `Birthday letter, ${l.year}` });
+    else openLightbox({ message: `The ${l.year} letter is still with you, Purva. Go find it and read it again.`, caption: `Birthday letter, ${l.year}` });
+  };
+  if (!pending) return done();
+  l.pages.forEach((p, idx) => {
+    const im = new Image();
+    im.onload = () => { found[idx] = p; if (--pending === 0) { for (let j = found.length - 1; j >= 0; j--) if (!found[j]) found.splice(j, 1); done(); } };
+    im.onerror = () => { if (--pending === 0) { for (let j = found.length - 1; j >= 0; j--) if (!found[j]) found.splice(j, 1); done(); } };
+    im.src = p;
+  });
+}
+
+/* ---- audio: soft click + music-box happy birthday ---- */
+let audioCtx = null;
+function getAudio() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+  } catch (e) { audioCtx = null; }
+  return audioCtx;
+}
+function click() {
+  const ac = getAudio();
+  if (!ac) return;
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = "square"; o.frequency.value = 1800;
+  g.gain.setValueAtTime(0.04, ac.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.03);
+  o.connect(g); g.connect(ac.destination);
+  o.start(); o.stop(ac.currentTime + 0.04);
+}
+function noteFreq(n) {
+  const base = { C: -9, D: -7, E: -5, F: -4, G: -2, A: 0, B: 2 }[n[0]];
+  return 440 * Math.pow(2, (base + (+n[n.length - 1] - 4) * 12) / 12);
+}
+function tone(ac, f, t, d) {
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.15, t + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.5, d * 1.8));
+  g.connect(ac.destination);
+  [[f, "sine", 1], [f * 2, "triangle", 0.22]].forEach(([fr, type, lvl]) => {
+    const o = ac.createOscillator(), og = ac.createGain();
+    o.type = type; o.frequency.value = fr; og.gain.value = lvl;
+    o.connect(og); og.connect(g);
+    o.start(t); o.stop(t + Math.max(0.55, d * 1.9));
+  });
+}
+function playSong() {
+  const ac = getAudio();
+  if (!ac) return;
+  const song = [["G4",.75],["G4",.25],["A4",1],["G4",1],["C5",1],["B4",2],
+                ["G4",.75],["G4",.25],["A4",1],["G4",1],["D5",1],["C5",2],
+                ["G4",.75],["G4",.25],["G5",1],["E5",1],["C5",1],["B4",1],["A4",2],
+                ["F5",.75],["F5",.25],["E5",1],["C5",1],["D5",1],["C5",3]];
+  let t = ac.currentTime + 0.15;
+  song.forEach(([n, d]) => { tone(ac, noteFreq(n), t, d * 0.4); t += d * 0.4; });
+}
+$("#musicBtn").addEventListener("click", playSong);
+
+/* ---- the lock ---- */
+const dials = [];
+let unlocked = false;
+(function buildDials() {
+  const wrap = $("#dials");
+  ["I", "II", "III"].forEach((lbl, i) => {
+    const d = document.createElement("div");
+    d.className = "dial";
+    d.innerHTML = `<button class="dial-btn" type="button" aria-label="Number ${lbl} up">▲</button>
+      <input class="dial-num" id="dial${i}" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="00" autocomplete="off" aria-label="Number ${lbl}">
+      <button class="dial-btn" type="button" aria-label="Number ${lbl} down">▼</button>
+      <span class="dial-lbl">${lbl}</span>`;
+    const [up, down] = $$(".dial-btn", d);
+    const input = $(".dial-num", d);
+    const set = (v) => { input.value = String(((v % 32) + 32) % 32).padStart(2, "0"); click(); check(); };
+    const val = () => parseInt(input.value, 10) || 0;
+    up.addEventListener("click", () => set(val() + 1));
+    down.addEventListener("click", () => set(val() - 1));
+    input.addEventListener("focus", () => input.select());
+    input.addEventListener("input", () => { input.value = input.value.replace(/\D/g, "").slice(0, 2); getAudio(); check(); });
+    input.addEventListener("blur", () => { input.value = String(val()).padStart(2, "0"); });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp") { e.preventDefault(); set(val() + 1); }
+      if (e.key === "ArrowDown") { e.preventDefault(); set(val() - 1); }
+    });
+    input.addEventListener("wheel", (e) => { e.preventDefault(); set(val() + (e.deltaY < 0 ? 1 : -1)); }, { passive: false });
+    dials.push(input);
+    wrap.appendChild(d);
+  });
+})();
+
+function check() {
+  if (unlocked) return;
+  const vals = dials.map((d) => parseInt(d.value, 10));
+  if (vals.every((v, i) => v === ANSWER[i])) unlock(true);
+  else if (dials.every((d) => d.value.length === 2 && d.value !== "00")) $("#lockStatus").textContent = "Not quite. Check the clues on the sticky note.";
+}
+
+let hintStep = 0;
+$("#hintBtn").addEventListener("click", () => {
+  hintStep++;
+  if (hintStep === 1) {
+    $("#lockStatus").textContent = "Hint: all three are dates of the month, and one of them is today.";
+    $("#hintBtn").textContent = "Still stuck? Open it for me";
+  } else {
+    dials.forEach((d, i) => { d.value = String(ANSWER[i]).padStart(2, "0"); });
+    getAudio();
+    unlock(true);
+  }
+});
+
+function remember() { try { localStorage.setItem("purva-casefile-open", "1"); } catch (e) {} }
+function remembered() { try { return localStorage.getItem("purva-casefile-open") === "1"; } catch (e) { return false; } }
+
+function unlock(animate) {
+  if (unlocked) return;
+  unlocked = true;
+  remember();
+  const box = $("#lockbox");
+  box.classList.add("is-open");
+  dials.forEach((d, i) => { d.value = String(ANSWER[i]).padStart(2, "0"); d.disabled = true; });
+  $$(".dial-btn").forEach((b) => (b.disabled = true));
+  $("#hintBtn").hidden = true;
+  $("#lockStatus").textContent = `${ANSWER.join(" · ")}. The file is open.`;
+  const reveal = () => {
+    $("#unlockedStamp").hidden = false;
+    $("#openArrow").hidden = false;
+    const book = $("#book");
+    book.hidden = false;
+    if (animate && !reduced) book.classList.add("dropping");
+    $("#tocFab").hidden = false;
+    initVouchers();
+  };
+  if (animate) {
+    playSong();
+    setTimeout(reveal, 550);
+    setTimeout(() => $("#p-note").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" }), 1500);
+  } else {
+    reveal();
+  }
+}
+
+const params = new URLSearchParams(location.search);
+if (params.has("lock")) { try { localStorage.removeItem("purva-casefile-open"); } catch (e) {} }
+else if (params.has("open") || remembered()) unlock(false);
+
+/* ---- scratch vouchers ---- */
+let vouchersReady = false;
+function initVouchers() {
+  if (vouchersReady) return;
+  vouchersReady = true;
+  setTimeout(() => $$(".voucher-wrap").forEach(setupScratch), 60);
+}
+function setupScratch(wrap) {
+  const cv = document.createElement("canvas");
+  cv.tabIndex = 0;
+  cv.setAttribute("role", "button");
+  cv.setAttribute("aria-label", `${wrap.dataset.label}: scratch to reveal, or press Enter`);
+  wrap.appendChild(cv);
+  const ctx = cv.getContext("2d", { willReadFrequently: true });
+  let started = false, revealed = false, drawing = false, last = null, moves = 0;
+  function paint() {
+    const r = cv.getBoundingClientRect();
+    if (!r.width) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(r.width * dpr);
+    cv.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
+    const g = ctx.createLinearGradient(0, 0, r.width, r.height);
+    g.addColorStop(0, "#c98f2e"); g.addColorStop(0.5, "#f3d27a"); g.addColorStop(1, "#c98f2e");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, r.width, r.height);
+    ctx.fillStyle = "rgba(255,255,255,0.35)";
+    for (let i = 0; i < 120; i++) { ctx.beginPath(); ctx.arc(Math.random() * r.width, Math.random() * r.height, Math.random() * 1.6, 0, Math.PI * 2); ctx.fill(); }
+    ctx.strokeStyle = "rgba(90,58,16,0.5)"; ctx.setLineDash([6, 5]); ctx.lineWidth = 2;
+    ctx.strokeRect(8, 8, r.width - 16, r.height - 16); ctx.setLineDash([]);
+    ctx.fillStyle = "#5a3a10";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = `400 ${Math.max(13, Math.round(r.width / 16))}px "Special Elite", monospace`;
+    ctx.fillText("SEALED EVIDENCE", r.width / 2, r.height / 2 - 16);
+    ctx.font = `700 ${Math.max(18, Math.round(r.width / 11))}px Kalam, cursive`;
+    ctx.fillText("scratch me", r.width / 2, r.height / 2 + 16);
+  }
+  function reveal() {
+    if (revealed) return;
+    revealed = true;
+    cv.classList.add("gone");
+    cv.tabIndex = -1;
+  }
+  const pos = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  function scratchTo(p) {
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.lineWidth = Math.max(28, cv.getBoundingClientRect().width / 7);
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    last = p;
+    if (++moves % 10 === 0) checkCleared();
+  }
+  function checkCleared() {
+    if (!cv.width) return;
+    const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+    let clear = 0, total = 0;
+    for (let i = 3; i < d.length; i += 4 * 24) { total++; if (d[i] === 0) clear++; }
+    if (clear / total > 0.5) reveal();
+  }
+  cv.addEventListener("pointerdown", (e) => { if (revealed) return; started = true; drawing = true; last = pos(e); cv.setPointerCapture(e.pointerId); scratchTo({ x: last.x + 0.1, y: last.y + 0.1 }); });
+  cv.addEventListener("pointermove", (e) => { if (drawing) scratchTo(pos(e)); });
+  const end = () => { if (drawing) { drawing = false; checkCleared(); } };
+  cv.addEventListener("pointerup", end);
+  cv.addEventListener("pointercancel", end);
+  cv.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); reveal(); } });
+  paint();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!started) paint(); });
+  window.addEventListener("resize", () => { if (!started && !revealed) paint(); });
+}
+
+/* ---- printing: load every lazy image first ---- */
+window.addEventListener("beforeprint", () => { $$("img[loading='lazy']").forEach((im) => (im.loading = "eager")); });
+</script>
+</body>
+</html>
